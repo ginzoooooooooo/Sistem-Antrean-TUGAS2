@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Kalkulator M/M/2 - SimuQueue{% endblock %}
+
+{% block content %}
+<section class="section-spacing">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <!-- Header -->
+        <div class="text-center mb-5 fade-in-up">
+          <div class="hero-badge mx-auto">
+            <i class="bi bi-calculator-fill"></i>
+            Kalkulator M/M/2
+          </div>
+          <h1 class="section-title mt-3">Parameter Simulasi</h1>
+          <p class="text-secondary-custom">
+            Masukkan data untuk menghitung metrik sistem antrean 2 server
+          </p>
+        </div>
+        
+        <!-- Form Card -->
+        <div class="card fade-in-up delay-1">
+          <div class="card-header-gradient">
+            <h5 class="d-flex align-items-center gap-2 mb-0">
+              <i class="bi bi-sliders"></i>
+              Input Parameter
+            </h5>
+          </div>
+          
+          <div class="card-body p-4">
+            {% if error %}
+            <div class="alert alert-danger d-flex align-items-center gap-2">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('result') }}">
+              <!-- Arrival Time Input -->
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-clock-history me-1 text-gradient"></i>
+                  Waktu Antar Kedatangan <small>(\(t_a\))</small>
+                </label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    step="0.01" 
+                    min="0.01" 
+                    class="form-control form-control-lg" 
+                    name="arrival_time" 
+                    required 
+                    placeholder="Contoh: 4"
+                    value="{{ arrival_time }}"
+                    autofocus
+                  >
+                  <span class="input-group-text" style="background: var(--bg-input); border: none; border-radius: 0 var(--radius-lg) var(--radius-lg) 0;">menit</span>
+                </div>
+                <div class="form-text">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Rata-rata waktu antara kedatangan pelanggan berurutan
+                </div>
+              </div>
+              
+              <!-- Service Time Input -->
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-person-check me-1 text-gradient"></i>
+                  Waktu Pelayanan <small>(\(t_s\))</small>
+                </label>
+                <div class="input-group">
+                  <input 
+                    type="number" 
+                    step="0.01" 
+                    min="0.01" 
+                    class="form-control form-control-lg" 
+                    name="service_time" 
+                    required 
+                    placeholder="Contoh: 3"
+                    value="{{ service_time }}"
+                  >
+                  <span class="input-group-text" style="background: var(--bg-input); border: none; border-radius: 0 var(--radius-lg) var(--radius-lg) 0;">menit</span>
+                </div>
+                <div class="form-text">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Rata-rata waktu pelayanan per server
+                </div>
+              </div>
+              
+              <!-- Info Box -->
+              <div class="math-box mb-4">
+                <div class="d-flex align-items-start gap-2">
+                  <i class="bi bi-lightbulb-fill" style="color: var(--secondary-cyan);"></i>
+                  <div>
+                    <strong>Rumus Konversi:</strong>
+                    <div class="mt-2">
+                      \(\lambda = \frac{1}{t_a}\) &nbsp;dan&nbsp; \(\mu = \frac{1}{t_s}\)
+                    </div>
+                    <small class="text-muted d-block mt-2">
+                      Sistem stabil jika \(\rho = \frac{\lambda}{2\mu} < 1\)
+                    </small>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Submit Button -->
+              <button type="submit" class="btn btn-primary btn-lg w-100 btn-glow">
+                <i class="bi bi-calculator me-2"></i>
+                Hitung & Visualisasikan
+              </button>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Example Values Card -->
+        <div class="card mt-4 p-4 fade-in-up delay-2">
+          <h6 class="fw-bold mb-3">
+            <i class="bi bi-lightbulb me-2 text-gradient"></i>
+            Contoh Skenario
+          </h6>
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="step-block text-center">
+                <small class="text-muted d-block">Supermarket</small>
+                <strong>\(t_a\) = 2 menit</strong><br>
+                <strong>\(t_s\) = 3 menit</strong>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="step-block text-center">
+                <small class="text-muted d-block">Bank</small>
+                <strong>\(t_a\) = 4 menit</strong><br>
+                <strong>\(t_s\) = 5 menit</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

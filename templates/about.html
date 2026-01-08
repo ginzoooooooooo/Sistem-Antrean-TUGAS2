@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}About - SimuQueue{% endblock %}
+
+{% block content %}
+<section class="section-spacing">
+  <div class="container">
+    <!-- Header -->
+    <div class="text-center mb-5 fade-in-up">
+      <div class="hero-badge mx-auto">
+        <i class="bi bi-people-fill"></i>
+        Tim Pengembang
+      </div>
+      <h1 class="section-title mt-3">Tentang Kami</h1>
+      <p class="text-secondary-custom">
+        Tim mahasiswa yang mengembangkan aplikasi simulasi antrean M/M/2
+      </p>
+    </div>
+
+    <!-- Team Cards -->
+    <div class="row g-4 justify-content-center stagger">
+      <!-- Member 1 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card team-card h-100">
+          <div class="avatar-circle">A</div>
+          <h5 class="name">Atep Solihin</h5>
+          <p class="nim">NIM: 301230038</p>
+          <span class="role">Frontend Developer</span>
+          <p class="text-secondary-custom small mt-3 mb-0">
+            Bertanggung jawab untuk desain UI/UX dan implementasi tampilan aplikasi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card team-card h-100">
+          <div class="avatar-circle">B</div>
+          <h5 class="name">Atep Solihin</h5>
+          <p class="nim">NIM: 301230038</p>
+          <span class="role">Backend Developer</span>
+          <p class="text-secondary-custom small mt-3 mb-0">
+            Mengembangkan logika perhitungan M/M/2 dan API Flask.
+          </p>
+        </div>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card team-card h-100">
+          <div class="avatar-circle">C</div>
+          <h5 class="name">Atep Solihin</h5>
+          <p class="nim">NIM: 301230038</p>
+          <span class="role">Documentation</span>
+          <p class="text-secondary-custom small mt-3 mb-0">
+            Menyusun dokumentasi teori dan panduan penggunaan aplikasi.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Info -->
+    <div class="card mt-5 fade-in-up">
+      <div class="card-header-gradient">
+        <h5 class="d-flex align-items-center gap-2 mb-0">
+          <i class="bi bi-folder-fill"></i>
+          Informasi Proyek
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3">
+              <i class="bi bi-mortarboard me-2 text-gradient"></i>
+              Mata Kuliah
+            </h6>
+            <p class="text-secondary-custom mb-4">
+              <strong>Pemodelan dan Simulasi</strong><br>
+              Program Studi Informatika<br>
+              Semester 5
+            </p>
+
+            <h6 class="fw-bold mb-3">
+              <i class="bi bi-journal-text me-2 text-gradient"></i>
+              Deskripsi
+            </h6>
+            <p class="text-secondary-custom mb-0">
+              Aplikasi web interaktif untuk mensimulasikan dan menganalisis sistem antrean M/M/2.
+              Dilengkapi dengan kalkulator, visualisasi grafik, dan dokumentasi teori lengkap.
+            </p>
+          </div>
+          <div class="col-md-6">
+            <h6 class="fw-bold mb-3">
+              <i class="bi bi-stack me-2 text-gradient"></i>
+              Teknologi yang Digunakan
+            </h6>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <span class="status-badge excellent">
+                <i class="bi bi-filetype-py"></i> Python 3
+              </span>
+              <span class="status-badge excellent">
+                <i class="bi bi-box"></i> Flask
+              </span>
+              <span class="status-badge good">
+                <i class="bi bi-filetype-html"></i> Jinja2
+              </span>
+              <span class="status-badge good">
+                <i class="bi bi-bootstrap"></i> Bootstrap 5
+              </span>
+              <span class="status-badge warning">
+                <i class="bi bi-graph-up"></i> Chart.js
+              </span>
+              <span class="status-badge warning">
+                <i class="bi bi-calculator"></i> MathJax
+              </span>
+            </div>
+
+            <h6 class="fw-bold mb-3">
+              <i class="bi bi-star me-2 text-gradient"></i>
+              Fitur Utama
+            </h6>
+            <ul class="text-secondary-custom mb-0">
+              <li>Kalkulator M/M/2 dengan perhitungan lengkap</li>
+              <li>Visualisasi distribusi probabilitas \(P_n\)</li>
+              <li>Step-by-step calculation dengan MathJax</li>
+              <li>Dokumentasi teori komprehensif</li>
+              <li>Desain responsive dan modern</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="card mt-4 p-5 text-center fade-in-up" style="background: var(--gradient-primary); border: none;">
+      <h3 class="text-white mb-3">Ada Pertanyaan?</h3>
+      <p class="text-white opacity-75 mb-4">
+        Silakan hubungi tim pengembang jika ada pertanyaan atau saran terkait aplikasi ini.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{{ url_for('simulate') }}" class="btn btn-lg px-4" style="background: white; color: var(--primary-indigo); font-weight: 700;">
+          <i class="bi bi-play-fill me-2"></i>Mulai Simulasi
+        </a>
+        <a href="{{ url_for('theory') }}" class="btn btn-lg btn-outline-light px-4">
+          <i class="bi bi-book me-2"></i>Baca Teori
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

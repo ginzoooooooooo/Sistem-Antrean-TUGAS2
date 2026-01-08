@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+
+{% block title %}Hasil Simulasi - SimuQueue{% endblock %}
+
+{% block content %}
+<section class="py-4">
+  <div class="container">
+    <!-- Header -->
+    <div class="text-center mb-4 fade-in-up">
+      <div class="hero-badge mx-auto">
+        <i class="bi bi-graph-up"></i>
+        Dashboard Hasil
+      </div>
+      <h1 class="section-title mt-3">Hasil Analisis M/M/2</h1>
+      <p class="text-secondary-custom">
+        Rangkuman metrik kinerja, perhitungan step-by-step, dan visualisasi probabilitas
+      </p>
+    </div>
+
+    <!-- Input Summary Row -->
+    <div class="card mb-4 fade-in-up">
+      <div class="card-header-gradient">
+        <h5 class="d-flex align-items-center gap-2 mb-0">
+          <i class="bi bi-input-cursor-text"></i>
+          Rangkuman Input
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="result-summary">
+          <div class="summary-item">
+            <div class="label">Waktu Antar Kedatangan</div>
+            <div class="value">{{ input_arrival }} <small class="text-muted">menit</small></div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Waktu Pelayanan</div>
+            <div class="value">{{ input_service }} <small class="text-muted">menit</small></div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Jumlah Server (c)</div>
+            <div class="value">{{ hasil.c }} <small class="text-muted">server</small></div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Laju Kedatangan (\(\lambda\))</div>
+            <div class="value">{{ hasil.lambda }} <small class="text-muted">/menit</small></div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Laju Pelayanan (\(\mu\))</div>
+            <div class="value">{{ hasil.mu }} <small class="text-muted">/menit</small></div>
+          </div>
+          <div class="summary-item">
+            <div class="label">Utilisasi (\(\rho\))</div>
+            <div class="value">
+              {{ hasil.rho_percent }}%
+              <span class="status-badge {{ hasil.status_class }} ms-2">{{ hasil.status }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Row -->
+    <div class="row g-4">
+      <!-- Left Column - Calculations -->
+      <div class="col-lg-6">
+        <div class="card h-100 fade-in-up delay-1">
+          <div class="card-header-gradient">
+            <h5 class="d-flex align-items-center gap-2 mb-0">
+              <i class="bi bi-calculator"></i>
+              Perhitungan Step-by-Step
+            </h5>
+          </div>
+          <div class="card-body" style="max-height: 600px; overflow-y: auto;">
+            <!-- Step 1: Lambda -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">1</span>
+                <span class="step-title">Laju Kedatangan (\(\lambda\))</span>
+              </div>
+              <p class="text-muted small mb-2">Jumlah pelanggan yang datang per satuan waktu.</p>
+              <div class="math-highlight">
+                \[\lambda = \frac{1}{t_a} = \frac{1}{ {{ input_arrival }} } = \mathbf{ {{ hasil.lambda }} } \text{ pelanggan/menit}\]
+              </div>
+            </div>
+
+            <!-- Step 2: Mu -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">2</span>
+                <span class="step-title">Laju Pelayanan (\(\mu\))</span>
+              </div>
+              <p class="text-muted small mb-2">Kapasitas pelayanan per server per satuan waktu.</p>
+              <div class="math-highlight">
+                \[\mu = \frac{1}{t_s} = \frac{1}{ {{ input_service }} } = \mathbf{ {{ hasil.mu }} } \text{ pelanggan/menit}\]
+              </div>
+            </div>
+
+            <!-- Step 3: Rho -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">3</span>
+                <span class="step-title">Utilisasi Sistem (\(\rho\))</span>
+              </div>
+              <p class="text-muted small mb-2">Tingkat kesibukan rata-rata per server.</p>
+              <div class="math-highlight">
+                \[\rho = \frac{\lambda}{c \cdot \mu} = \frac{ {{ hasil.lambda }} }{2 \times {{ hasil.mu }} } = \mathbf{ {{ hasil.rho }} } \text{ ({{ hasil.rho_percent }}%)}\]
+              </div>
+            </div>
+
+            <!-- Step 4: P0 -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">4</span>
+                <span class="step-title">Probabilitas Sistem Kosong (\(P_0\))</span>
+              </div>
+              <p class="text-muted small mb-2">Peluang tidak ada pelanggan dalam sistem.</p>
+              <div class="math-highlight">
+                \[P_0 = \frac{1}{\sum_{n=0}^{c-1}\frac{r^n}{n!} + \frac{r^c}{c!} \cdot \frac{1}{1-\rho}} = \mathbf{ {{ hasil.P0 }} } \text{ ({{ hasil.P0_percent }}%)}\]
+              </div>
+            </div>
+
+            <!-- Step 5: Lq -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">5</span>
+                <span class="step-title">Rata-rata Pelanggan dalam Antrean (\(L_q\))</span>
+              </div>
+              <p class="text-muted small mb-2">Jumlah pelanggan yang menunggu di antrean.</p>
+              <div class="math-highlight">
+                \[L_q = \frac{P_0 \cdot r^c \cdot \rho}{c! \cdot (1-\rho)^2} = \mathbf{ {{ hasil.Lq }} } \text{ pelanggan}\]
+              </div>
+            </div>
+
+            <!-- Step 6: L -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">6</span>
+                <span class="step-title">Rata-rata Pelanggan dalam Sistem (\(L\))</span>
+              </div>
+              <p class="text-muted small mb-2">Total pelanggan dalam sistem (antrean + dilayani).</p>
+              <div class="math-highlight">
+                \[L = L_q + r = {{ hasil.Lq }} + {{ hasil.r }} = \mathbf{ {{ hasil.L }} } \text{ pelanggan}\]
+              </div>
+            </div>
+
+            <!-- Step 7: Wq -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">7</span>
+                <span class="step-title">Rata-rata Waktu Tunggu (\(W_q\))</span>
+              </div>
+              <p class="text-muted small mb-2">Waktu rata-rata pelanggan menunggu di antrean.</p>
+              <div class="math-highlight">
+                \[W_q = \frac{L_q}{\lambda} = \frac{ {{ hasil.Lq }} }{ {{ hasil.lambda }} } = \mathbf{ {{ hasil.Wq }} } \text{ menit}\]
+              </div>
+            </div>
+
+            <!-- Step 8: W -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">8</span>
+                <span class="step-title">Rata-rata Waktu dalam Sistem (\(W\))</span>
+              </div>
+              <p class="text-muted small mb-2">Total waktu pelanggan dalam sistem.</p>
+              <div class="math-highlight">
+                \[W = W_q + \frac{1}{\mu} = {{ hasil.Wq }} + \frac{1}{ {{ hasil.mu }} } = \mathbf{ {{ hasil.W }} } \text{ menit}\]
+              </div>
+            </div>
+
+            <!-- Step 9: Pw -->
+            <div class="step-block">
+              <div class="d-flex align-items-center mb-2">
+                <span class="step-number">9</span>
+                <span class="step-title">Probabilitas Harus Menunggu (\(P_w\))</span>
+              </div>
+              <p class="text-muted small mb-2">Peluang pelanggan harus mengantre.</p>
+              <div class="math-highlight">
+                \[P_w = \frac{r^c}{c!} \cdot \frac{1}{1-\rho} \cdot P_0 = \mathbf{ {{ hasil.Pw }} } \text{ ({{ hasil.Pw_percent }}%)}\]
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Chart & Metrics -->
+      <div class="col-lg-6">
+        <!-- Chart Card -->
+        <div class="card mb-4 fade-in-up delay-2">
+          <div class="card-header-gradient">
+            <h5 class="d-flex align-items-center gap-2 mb-0">
+              <i class="bi bi-bar-chart-fill"></i>
+              Distribusi Probabilitas (\(P_n\))
+            </h5>
+          </div>
+          <div class="card-body">
+            <p class="text-muted small mb-3">
+              Probabilitas jumlah pelanggan dalam sistem untuk n = 0 hingga 10
+            </p>
+            <div class="chart-container">
+              <canvas id="pnChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Metrics Card -->
+        <div class="card fade-in-up delay-3">
+          <div class="card-header-gradient">
+            <h5 class="d-flex align-items-center gap-2 mb-0">
+              <i class="bi bi-speedometer2"></i>
+              Metrik Utama
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-value">{{ hasil.L }}</div>
+                  <div class="stat-label">Pelanggan dalam Sistem (L)</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-value">{{ hasil.Lq }}</div>
+                  <div class="stat-label">Pelanggan dalam Antrean (Lq)</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-value">{{ hasil.W }}</div>
+                  <div class="stat-label">Waktu dalam Sistem (W) menit</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="stat-card">
+                  <div class="stat-value">{{ hasil.Wq }}</div>
+                  <div class="stat-label">Waktu Menunggu (Wq) menit</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conclusion Card -->
+    <div class="card mt-4 fade-in-up delay-4">
+      <div class="card-header-gradient">
+        <h5 class="d-flex align-items-center gap-2 mb-0">
+          <i class="bi bi-clipboard-check"></i>
+          Kesimpulan & Interpretasi
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="step-block h-100">
+              <h6 class="fw-bold mb-2">
+                {{ hasil.interpretation.util_icon }} Utilisasi Sistem
+              </h6>
+              <p class="text-secondary-custom mb-0">{{ hasil.interpretation.utilization }}</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-block h-100">
+              <h6 class="fw-bold mb-2">
+                {{ hasil.interpretation.queue_icon }} Kondisi Antrean
+              </h6>
+              <p class="text-secondary-custom mb-0">{{ hasil.interpretation.queue }}</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-block h-100">
+              <h6 class="fw-bold mb-2">
+                💡 Rekomendasi
+              </h6>
+              <p class="text-secondary-custom mb-0">{{ hasil.interpretation.recommendation }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="math-box mt-4">
+          <div class="row text-center">
+            <div class="col-md-3 col-6 mb-3 mb-md-0">
+              <strong class="d-block text-gradient h4">{{ hasil.P0_percent }}%</strong>
+              <small class="text-muted">Sistem Kosong (\(P_0\))</small>
+            </div>
+            <div class="col-md-3 col-6 mb-3 mb-md-0">
+              <strong class="d-block text-gradient h4">{{ hasil.Pw_percent }}%</strong>
+              <small class="text-muted">Harus Menunggu (\(P_w\))</small>
+            </div>
+            <div class="col-md-3 col-6">
+              <strong class="d-block text-gradient h4">{{ hasil.rho_percent }}%</strong>
+              <small class="text-muted">Utilisasi (\(\rho\))</small>
+            </div>
+            <div class="col-md-3 col-6">
+              <strong class="d-block text-gradient h4">{{ hasil.status }}</strong>
+              <small class="text-muted">Status Sistem</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{{ url_for('simulate') }}" class="btn btn-primary btn-lg me-3">
+        <i class="bi bi-arrow-repeat me-2"></i>Hitung Kasus Baru
+      </a>
+      <a href="{{ url_for('theory') }}" class="btn btn-outline-primary btn-lg">
+        <i class="bi bi-book me-2"></i>Pelajari Teori
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const ctx = document.getElementById('pnChart').getContext('2d');
+  const labels = {{ hasil.chart_labels|tojson }};
+  const dataValues = {{ hasil.chart_values|tojson }};
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels.map(l => 'n=' + l),
+      datasets: [{
+        label: 'Probabilitas (%)',
+        data: dataValues,
+        backgroundColor: 'rgba(14, 165, 233, 0.7)',
+        borderColor: '#2563eb',
+        borderWidth: 1,
+        borderRadius: 8,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          display: false
+        },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, 0.9)',
+          titleFont: {
+            family: "'Plus Jakarta Sans', sans-serif",
+            size: 14,
+            weight: '600'
+          },
+          bodyFont: {
+            family: "'Plus Jakarta Sans', sans-serif",
+            size: 13
+          },
+          padding: 12,
+          cornerRadius: 8,
+          callbacks: {
+            label: function(context) {
+              return 'P(' + context.label.replace('n=', '') + ') = ' + context.raw.toFixed(4) + '%';
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: {
+            display: false
+          },
+          ticks: {
+            font: {
+              family: "'Plus Jakarta Sans', sans-serif",
+              weight: '500'
+            },
+            color: '#64748b'
+          }
+        },
+        y: {
+          beginAtZero: true,
+          grid: {
+            color: 'rgba(99, 102, 241, 0.1)'
+          },
+          ticks: {
+            font: {
+              family: "'Plus Jakarta Sans', sans-serif"
+            },
+            color: '#64748b',
+            callback: function(value) {
+              return value.toFixed(1) + '%';
+            }
+          }
+        }
+      },
+      animation: {
+        duration: 1500,
+        easing: 'easeOutQuart'
+      }
+    }
+  });
+});
+</script>
+{% endblock %}
+

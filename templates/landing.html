@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}SimuQueue - Simulasi Antrean M/M/2 Interaktif{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Left Column - Text -->
+      <div class="col-lg-6 fade-in-up">
+        <div class="hero-badge">
+          <i class="bi bi-lightning-charge-fill"></i>
+          Simulasi Antrean M/M/2
+        </div>
+        
+        <h1 class="display-title mb-4">
+          Analisis Antrean dengan
+          <span class="text-gradient">Presisi Tinggi</span>
+        </h1>
+        
+        <p class="lead mb-4">
+          Hitung metrik kinerja sistem antrean 2 server, visualisasikan distribusi probabilitas, 
+          dan dapatkan insight mendalam untuk pengambilan keputusan yang lebih baik.
+        </p>
+        
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('simulate') }}" class="btn btn-primary btn-lg btn-glow">
+            <i class="bi bi-rocket-takeoff me-2"></i>Mulai Analisis
+          </a>
+          <a href="{{ url_for('theory') }}" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-book me-2"></i>Pelajari Teori
+          </a>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="row g-3 mt-4">
+          <div class="col-4">
+            <div class="text-center">
+              <div class="h3 fw-bold text-gradient mb-0">M/M/2</div>
+              <small class="text-muted">Model Antrean</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="text-center">
+              <div class="h3 fw-bold text-gradient mb-0">10+</div>
+              <small class="text-muted">Metrik Dihitung</small>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="text-center">
+              <div class="h3 fw-bold text-gradient mb-0">Real</div>
+              <small class="text-muted">Time Analysis</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column - Visual Card -->
+      <div class="col-lg-6 fade-in-up delay-2">
+        <div class="hero-visual">
+          <div class="card p-4">
+            <h5 class="fw-bold mb-4 text-center">
+              <i class="bi bi-diagram-3 me-2 text-gradient"></i>Parameter Sistem M/M/2
+            </h5>
+            
+            <!-- Lambda -->
+            <div class="d-flex align-items-center mb-4 p-3 rounded-3" style="background: var(--gradient-primary-soft);">
+              <div class="hero-symbol me-3">λ</div>
+              <div>
+                <p class="text-muted small mb-0">Laju Kedatangan</p>
+                <h5 class="fw-bold mb-0">\(\lambda = \frac{1}{\text{Waktu Antar Kedatangan}}\)</h5>
+              </div>
+            </div>
+            
+            <!-- Mu -->
+            <div class="d-flex align-items-center mb-4 p-3 rounded-3" style="background: var(--gradient-primary-soft);">
+              <div class="hero-symbol me-3">μ</div>
+              <div>
+                <p class="text-muted small mb-0">Laju Pelayanan</p>
+                <h5 class="fw-bold mb-0">\(\mu = \frac{1}{\text{Waktu Pelayanan}}\)</h5>
+              </div>
+            </div>
+            
+            <!-- Rho -->
+            <div class="d-flex align-items-center p-3 rounded-3" style="background: var(--gradient-primary-soft);">
+              <div class="hero-symbol me-3">ρ</div>
+              <div>
+                <p class="text-muted small mb-0">Utilisasi Sistem</p>
+                <h5 class="fw-bold mb-0">\(\rho = \frac{\lambda}{2\mu}\) (harus &lt; 1)</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="section-spacing">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="hero-badge mx-auto">
+        <i class="bi bi-stars"></i>
+        Fitur Unggulan
+      </span>
+      <h2 class="section-title mt-3">Semua yang Anda Butuhkan</h2>
+      <p class="lead text-secondary-custom">
+        Tools lengkap untuk analisis sistem antrean M/M/2
+      </p>
+    </div>
+    
+    <div class="row g-4 stagger">
+      <!-- Feature 1 -->
+      <div class="col-md-4">
+        <div class="card feature-card h-100">
+          <div class="icon-wrapper">
+            <i class="bi bi-calculator-fill"></i>
+          </div>
+          <h4 class="card-title">Kalkulator Akurat</h4>
+          <p class="text-secondary-custom mb-0">
+            Perhitungan presisi tinggi untuk semua metrik M/M/2: 
+            \(P_0\), \(L_q\), \(L\), \(W_q\), \(W\), dan \(P_w\).
+          </p>
+        </div>
+      </div>
+      
+      <!-- Feature 2 -->
+      <div class="col-md-4">
+        <div class="card feature-card h-100">
+          <div class="icon-wrapper">
+            <i class="bi bi-bar-chart-fill"></i>
+          </div>
+          <h4 class="card-title">Visualisasi Grafik</h4>
+          <p class="text-secondary-custom mb-0">
+            Chart interaktif menampilkan distribusi probabilitas 
+            \(P_n\) untuk n = 0 hingga 10 pelanggan dalam sistem.
+          </p>
+        </div>
+      </div>
+      
+      <!-- Feature 3 -->
+      <div class="col-md-4">
+        <div class="card feature-card h-100">
+          <div class="icon-wrapper">
+            <i class="bi bi-journal-text"></i>
+          </div>
+          <h4 class="card-title">Teori Lengkap</h4>
+          <p class="text-secondary-custom mb-0">
+            Dokumentasi komprehensif dengan rumus-rumus dan penjelasan 
+            step-by-step yang mudah dipahami.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section-spacing" style="background: var(--gradient-primary-soft);">
+  <div class="container">
+    <div class="text-center mb-5 fade-in-up">
+      <span class="hero-badge mx-auto">
+        <i class="bi bi-gear"></i>
+        Cara Kerja
+      </span>
+      <h2 class="section-title mt-3">3 Langkah Mudah</h2>
+    </div>
+    
+    <div class="row g-4 stagger">
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center">
+          <div class="step-number mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.25rem;">1</div>
+          <h5 class="fw-bold">Masukkan Data</h5>
+          <p class="text-secondary-custom mb-0">
+            Input rata-rata waktu antar kedatangan dan waktu pelayanan dalam menit.
+          </p>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center">
+          <div class="step-number mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.25rem;">2</div>
+          <h5 class="fw-bold">Proses Kalkulasi</h5>
+          <p class="text-secondary-custom mb-0">
+            Sistem menghitung semua metrik kinerja M/M/2 secara otomatis.
+          </p>
+        </div>
+      </div>
+      
+      <div class="col-md-4">
+        <div class="card h-100 p-4 text-center">
+          <div class="step-number mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.25rem;">3</div>
+          <h5 class="fw-bold">Analisis Hasil</h5>
+          <p class="text-secondary-custom mb-0">
+            Lihat dashboard lengkap dengan grafik visualisasi dan interpretasi.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-5 fade-in-up">
+      <a href="{{ url_for('simulate') }}" class="btn btn-primary btn-lg">
+        <i class="bi bi-arrow-right-circle me-2"></i>Coba Sekarang
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-spacing">
+  <div class="container">
+    <div class="card p-5 text-center fade-in-up" style="background: var(--gradient-primary); border: none;">
+      <h2 class="section-title text-white mb-3">Siap Menganalisis Sistem Antrean Anda?</h2>
+      <p class="lead text-white opacity-75 mb-4">
+        Mulai simulasi sekarang dan dapatkan insight berharga tentang kinerja sistem.
+      </p>
+      <div>
+        <a href="{{ url_for('simulate') }}" class="btn btn-lg px-5" style="background: white; color: var(--primary-indigo); font-weight: 700;">
+          <i class="bi bi-play-fill me-2"></i>Mulai Simulasi Gratis
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
